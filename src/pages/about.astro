@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../config';
+// メンバー紹介はここを書き換えてください（仮のデータです）。
+const members = [
+  { icon: '🧑‍💻', name: 'ゆうき', role: 'サーバーサイド担当' },
+  { icon: '🎨', name: 'みお', role: 'デザイン担当' },
+  { icon: '📱', name: 'たく', role: 'アプリ開発担当' },
+  { icon: '📝', name: 'かな', role: '広報・ブログ担当' },
+];
+---
+<Base title="わたしたち" description={`${SITE_NAME}のメンバーと活動の紹介です。`}>
+  <section class="block team">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag display">わたしたちについて</span>
+        <h1 class="display">{SITE_NAME}のメンバー</h1>
+        <p>会社概要というよりは、部活紹介に近い温度感で。</p>
+      </div>
+      <div class="team-grid">
+        {members.map((m) => (
+          <div class="member">
+            <div class="avatar" aria-hidden="true">{m.icon}</div>
+            <div class="name-badge display">{m.name}</div>
+            <p>{m.role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

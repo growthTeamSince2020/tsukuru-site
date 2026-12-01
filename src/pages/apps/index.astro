@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+import { getApps } from '../../lib/microcms';
+const apps = await getApps();
+---
+<Base title="アプリ一覧" description="開発したアプリの一覧。無料・有料、目的や用途を紹介しています。">
+  <section class="block apps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag display">つくったもの</span>
+        <h1 class="display">アプリ一覧</h1>
+        <p>無料のものも、有料のものも。</p>
+      </div>
+      <div class="app-grid">{apps.map((app) => <AppCard app={app} />)}</div>
+    </div>
+  </section>
+</Base>

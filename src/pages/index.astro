@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import AppCard from '../components/AppCard.astro';
+import NewsRow from '../components/NewsRow.astro';
+import { getApps, getNews } from '../lib/microcms';
+
+const apps = (await getApps()).slice(0, 3);
+const news = (await getNews()).slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="hero-eyebrow">アプリをつくる、たのしむ、とどける。</span>
+      <h1 class="display">思いついたら<br />もう<span class="u">作りはじめてる</span>。</h1>
+      <p>個人開発の延長で生まれたアプリづくりの集まりです。無料も有料も、作ったものを全部ここに並べています。</p>
+      <div class="hero-ctas">
+        <a href="/apps/" class="btn btn-primary display">アプリを見る</a>
+        <a href="/news/" class="btn btn-ghost display">お知らせを読む</a>
+      </div>
+    </div>
+    <div class="sticker s1" aria-hidden="true">📱</div>
+    <div class="sticker s2" aria-hidden="true">✏️</div>
+    <div class="sticker s3" aria-hidden="true">🎨</div>
+    <div class="sticker s4" aria-hidden="true">🚀</div>
+  </section>
+
+  <section class="block apps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag display">つくったもの</span>
+        <h2 class="display">アプリたち</h2>
+        <p>無料のものも、有料のものも。目的や使いどころもあわせて紹介しています。</p>
+      </div>
+      <div class="app-grid">{apps.map((app) => <AppCard app={app} />)}</div>
+      <div class="more"><a class="btn btn-ghost display" href="/apps/">ぜんぶ見る</a></div>
+    </div>
+  </section>
+
+  <section class="block news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag display">最近のできごと</span>
+        <h2 class="display">インフォメーション</h2>
+      </div>
+      <div class="post-list">{news.map((item) => <NewsRow item={item} />)}</div>
+      <div class="more"><a class="btn btn-ghost display" href="/news/">ぜんぶ見る</a></div>
+    </div>
+  </section>
+</Base>

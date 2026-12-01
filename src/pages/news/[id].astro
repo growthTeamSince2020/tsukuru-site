@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNews, formatDate } from '../../lib/microcms';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<Base title={item.title}>
+  <section class="block news">
+    <div class="wrap">
+      <article class="article">
+        <h1 class="display">{item.title}</h1>
+        <time class="post-date" datetime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
+        <div set:html={item.body} />
+      </article>
+      <div class="more"><a class="btn btn-ghost display" href="/news/">一覧にもどる</a></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsRow from '../../components/NewsRow.astro';
+import { getNews } from '../../lib/microcms';
+const news = await getNews();
+---
+<Base title="インフォメーション" description="お知らせ・更新情報の一覧です。">
+  <section class="block news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag display">最近のできごと</span>
+        <h1 class="display">インフォメーション</h1>
+      </div>
+      <div class="post-list">{news.map((item) => <NewsRow item={item} />)}</div>
+    </div>
+  </section>
+</Base>

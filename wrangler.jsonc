@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflareの画面で付けるWorker名と、この name を必ず同じにしてください
+  "name": "tsukuru-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /api/ で始まるアクセスだけ Worker を先に動かす（それ以外は静的ファイルをそのまま配信）
+    "run_worker_first": ["/api/*"]
+  }
+}

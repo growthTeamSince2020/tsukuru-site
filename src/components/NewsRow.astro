@@ -1,0 +1,8 @@
+---
+import { formatDate, type News } from '../lib/microcms';
+const { item } = Astro.props as { item: News };
+---
+<a class="post-row" href={`/news/${item.id}/`}>
+  <time class="post-date" datetime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
+  <h3>{item.title}</h3>
+</a>

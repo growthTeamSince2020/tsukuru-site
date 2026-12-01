@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="お問い合わせ" description="お仕事のご相談からアプリの感想まで、お気軽にどうぞ。">
+  <section class="block contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag display">気軽にどうぞ</span>
+        <h1 class="display">お問い合わせ</h1>
+        <p>お仕事のご相談から、アプリの感想まで。</p>
+      </div>
+      <form id="contact-form" class="postcard" method="post" action="/api/contact">
+        <div class="stamp" aria-hidden="true">✉️</div>
+        <div class="field"><label for="title">タイトル</label><input id="title" name="title" type="text" required maxlength="100" /></div>
+        <div class="field"><label for="name">お名前</label><input id="name" name="name" type="text" required maxlength="100" /></div>
+        <div class="field"><label for="contact">連絡先（メールアドレスなど）</label><input id="contact" name="contact" type="text" required maxlength="200" /></div>
+        <div class="field"><label for="message">内容</label><textarea id="message" name="message" required maxlength="3000"></textarea></div>
+        <!-- スパム対策：人間には見えない欄。ここに入力があれば送信を無視します -->
+        <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <button class="btn btn-primary display" type="submit">送信する</button>
+        <p id="form-msg" class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const msg = document.getElementById('form-msg') as HTMLElement;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = '送信中…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      if (!res.ok) throw new Error();
+      form.reset();
+      msg.textContent = '送信できました。ありがとうございます！';
+    } catch {
+      msg.textContent = '送信に失敗しました。時間をおいてもう一度お試しください。';
+    }
+  });
+</script>
