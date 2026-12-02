@@ -3,10 +3,8 @@ import Base from '../layouts/Base.astro';
 import { SITE_NAME } from '../config';
 // メンバー紹介はここを書き換えてください（仮のデータです）。
 const members = [
-  { icon: '🧑‍💻', name: 'ゆうき', role: 'サーバーサイド担当' },
-  { icon: '🎨', name: 'みお', role: 'デザイン担当' },
-  { icon: '📱', name: 'たく', role: 'アプリ開発担当' },
-  { icon: '📝', name: 'かな', role: '広報・ブログ担当' },
+   { img: '/members/distant-mountain.svg', alt: 'Distant Mountainのイラスト', name: 'Distant Mountain', role: 'アプリ開発担当' },
+   { img: '/members/rock-vein.svg', alt: 'Rock veinのイラスト', name: 'Rock vein', role: 'アプリ開発担当' },
 ];
 ---
 <Base title="わたしたち" description={`${SITE_NAME}のメンバーと活動の紹介です。`}>
@@ -15,12 +13,12 @@ const members = [
       <div class="section-head">
         <span class="tag display">わたしたちについて</span>
         <h1 class="display">{SITE_NAME}のメンバー</h1>
-        <p>会社概要というよりは、部活紹介に近い温度感で。</p>
+        <p>やりたいことに前向きに、たのしんでアプリ作りをしていきます</p>
       </div>
-      <div class="team-grid">
+      <div class="team-grid two">
         {members.map((m) => (
           <div class="member">
-            <div class="avatar" aria-hidden="true">{m.icon}</div>
+            <div class="avatar"><img src={m.img} alt={m.alt} width="140" height="140" /></div>
             <div class="name-badge display">{m.name}</div>
             <p>{m.role}</p>
           </div>
