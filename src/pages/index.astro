@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import AppCard from '../components/AppCard.astro';
+import AppCardRow from '../components/AppCardRow.astro';
 import NewsRow from '../components/NewsRow.astro';
 import { getApps, getNews } from '../lib/microcms';
 
@@ -31,7 +31,7 @@ const news = (await getNews()).slice(0, 3);
         <h2 class="display">アプリたち</h2>
         <p>無料のものも、有料のものも。目的や使いどころもあわせて紹介しています。</p>
       </div>
-      <div class="app-grid">{apps.map((app) => <AppCard app={app} />)}</div>
+      <div class="app-grid">{apps.map((app) => <AppCardRow app={app} />)}</div>
       <div class="more"><a class="btn btn-ghost display" href="/apps/">ぜんぶ見る</a></div>
     </div>
   </section>

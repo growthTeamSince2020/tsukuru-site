@@ -1,0 +1,16 @@
+---
+import { formatPrice, isFree, type AppItem } from '../lib/microcms';
+const { app } = Astro.props as { app: AppItem };
+const free = isFree(app.price);
+---
+
+<a class="post-row" href={`/apps/${app.id}/`}>
+  <article class="app-card">
+    <span class={`price-tag ${free ? 'price-free' : 'price-paid'}`}>{formatPrice(app.price)}</span>
+    <div class="app-icon" aria-hidden="true">📱</div>
+    <h3>{app.name}</h3>
+    <dl>
+      <dt>概要</dt><dd>{app.purpose}</dd>
+    </dl>
+  </article>
+</a>

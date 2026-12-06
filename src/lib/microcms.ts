@@ -21,7 +21,10 @@ export type AppItem = {
 };
 
 const SAMPLE_NEWS: News[] = [
-  { id: 'sample-1', title: 'サイトをつくりはじめました', body: '<p>サンプルのお知らせです。microCMSを設定すると本物の記事に置き換わります。</p>', publishedAt: '2026-10-01T00:00:00.000Z' },
+  { id: 'sample-1', 
+    title: 'サイトをつくりはじめました', 
+    body: '<p>サンプルのお知らせです。microCMSを設定すると本物の記事に置き換わります。</p>', 
+    publishedAt: '2026-10-01T00:00:00.000Z' },
 ];
 const SAMPLE_APPS: AppItem[] = [
   { id: 'sample-a', name: 'やることタイマー', purpose: '集中したい時間を区切る', usage: '作業・勉強のおともに', price: 0 },

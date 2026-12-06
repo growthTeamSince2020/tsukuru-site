@@ -14,7 +14,7 @@ const { item } = Astro.props;
       <article class="article">
         <h1 class="display">{item.title}</h1>
         <time class="post-date" datetime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
-        <div set:html={item.body} />
+        <div set:html={item.content ?? item.body} />
       </article>
       <div class="more"><a class="btn btn-ghost display" href="/news/">一覧にもどる</a></div>
     </div>
