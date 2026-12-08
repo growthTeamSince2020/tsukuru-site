@@ -593,3 +593,38 @@ footer.site {
     grid-template-columns: minmax(0, 240px)
   }
 }
+
+/* スマホ縦：ロゴ＋問い合わせを1段目、メニューを2段目に */
+@media (max-width:600px) {
+  .nav-row {
+    flex-wrap: wrap;
+    row-gap: 10px
+  }
+
+  header.site .brand {
+    order: 1;
+    font-size: 20px
+  }
+
+  header.site .cta-pill {
+    order: 2;
+    padding: 8px 14px;
+    font-size: 13px
+  }
+
+  header.site nav {
+    order: 3;
+    width: 100%
+  }
+
+  header.site nav ul {
+    justify-content: space-between;
+    gap: 4px
+  }
+
+  header.site nav a {
+    padding: 6px 10px;
+    font-size: 13px;
+    white-space: nowrap
+  }
+}
