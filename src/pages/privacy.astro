@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import { PRIVACY } from '../privacy-config';
+
+// 【 】が残ったまま公開しないよう、ビルド時に知らせます（ビルド自体は止めません）
+if (Object.values(PRIVACY).some((v) => v.includes('【'))) {
+  console.warn('[privacy] src/privacy-config.ts に【 】のままの項目があります。公開前に書き換えてください。');
+}
+---
+<Base title="個人情報の取扱いについて" description="お問い合わせでお預かりする個人情報の取扱いについて">
+  <section class="block">
+    <div class="wrap">
+      <article class="article privacy">
+        <h1 class="display">個人情報の取扱いについて</h1>
+        <p>
+          {PRIVACY.operatorName}（以下「当方」）は、このサイトのお預かりする個人情報を、次のとおり取り扱います。
+        </p>
+
+        <h2>1. 事業者の名称と窓口</h2>
+        <ul>
+          <li>名称：{PRIVACY.operatorName}</li>
+          <li>住所：ご請求があれば、遅滞なくお答えします（下記の窓口までご連絡ください）</li>
+          <li>窓口：{PRIVACY.contactEmail}</li>
+        </ul>
+
+        <h2>2. お預かりする情報</h2>
+        <ul>
+          <li>お問い合わせフォームに入力いただく、タイトル、お名前、連絡先、内容</li>
+          <li>サイトを見ていただく際に自動的に送られる、IPアドレスやブラウザの種類などの通信情報（サイトを配信する事業者などの側で処理されます。5と7もご覧ください）</li>
+        </ul>
+
+        <h2>3. 利用目的</h2>
+        <p>
+          お預かりした個人情報は、お問い合わせへの回答、必要な連絡、対応内容の記録と確認のためだけに使います。広告や案内の送付など、これ以外の目的には使いません。
+        </p>
+
+        <h2>4. 第三者への提供と委託</h2>
+        <ul>
+          <li>法令に基づく場合などを除き、ご本人の同意なく第三者に提供しません。</li>
+          <li>お問い合わせ内容のメール送信を、Resend, Inc. に委託しています。</li>
+          <li>サイトの配信とお問い合わせの受付処理は、Cloudflare, Inc. のサービス上で行っています。</li>
+        </ul>
+
+        <h2>5. 外国にある事業者への提供</h2>
+        <p>
+          上の委託先は、米国の事業者です。お問い合わせの内容は、これらの事業者のサービス上で処理されます。お問い合わせフォームの同意欄にチェックして送信いただくことで、外国にある事業者への提供に同意いただいたものとします。同意いただく際にお伝えする情報は、次のとおりです。
+        </p>
+        <ul>
+          <li>
+            外国の名称：アメリカ合衆国。Resend, Inc. は、お客様のデータを米国に保存すると説明しています。Cloudflare, Inc. の処理は世界各地のデータセンターで行われるため、処理される国を特定できない場合があります。
+          </li>
+          <li>
+            米国の個人情報保護制度：個人情報の保護に関する包括的な法令はなく、分野ごとの法令があります。くわしくは、個人情報保護委員会の
+            <a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" rel="noopener" target="_blank">外国制度（アメリカ合衆国）</a>のページをご覧ください。
+          </li>
+          <li>
+            提供先が講じる措置：Resend, Inc. は、データ処理者としての義務を定めた契約書（DPA）を公開し、標準契約条項や EU-米国データプライバシーフレームワークへの参加によって、米国への移転に対応していると説明しています。くわしくは
+            <a href="https://resend.com/security/gdpr" rel="noopener" target="_blank">同社の説明ページ</a>をご覧ください。
+          </li>
+        </ul>
+
+        <h2>6. 保管期間</h2>
+        <p>{PRIVACY.retention}</p>
+
+        <h2>7. アクセス解析とフォント</h2>
+        <ul>
+          <li>このサイトは、アクセス解析ツールや広告の配信を使っていません。</li>
+          <li>
+            文字の表示に Google Fonts を使っています。サイトを開くと、ブラウザから Google のサーバーに接続し、IPアドレスなどが Google に送信されます。Google は、この際にCookieを設定・記録せず、収集した情報を利用者のプロファイル作成や広告に使うことはないと説明しています（
+            <a href="https://developers.google.com/fonts/faq/privacy" rel="noopener" target="_blank">Google Fonts の説明</a>）。
+          </li>
+        </ul>
+
+        <h2>8. 安全管理措置の概要</h2>
+        <ul>
+          <li>お問い合わせの内容を扱うのは、当方のメンバーに限ります。</li>
+          <li>サービスの鍵（APIキーなど）や、メールを受け取るアカウントは、秘密として管理します。</li>
+          <li>このサイトとの通信は、暗号化（HTTPS）されます。</li>
+          <li>委託先は、個人情報の取扱いに関する規約を公開しているサービスを選んでいます。</li>
+        </ul>
+        <p>具体的な内容は、窓口へのご請求に応じて、遅滞なくお答えします。</p>
+
+        <h2>9. 開示・訂正・利用停止などのご請求</h2>
+        <p>
+          ご本人から、お預かりした個人情報の開示、訂正、利用停止、削除などのご請求があったときは、ご本人であることを確認したうえで、法令に従って対応します。窓口（{PRIVACY.contactEmail}）まで、メールの件名に「個人情報の請求」と書いてご連絡ください。
+        </p>
+
+        <h2>10. ご意見・苦情の窓口</h2>
+        <p>個人情報の取扱いに関するご意見やご苦情も、上の窓口で受け付けます。</p>
+
+        <h2>11. このページの見直し</h2>
+        <p>必要に応じてこの内容を見直し、変更したときは、このページに掲載します。</p>
+        <p class="enacted">制定日：{PRIVACY.enactedAt}</p>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .privacy { max-width: 760px; }
+  .privacy h2 { font-size: 18px; margin: 32px 0 8px; }
+  .privacy p, .privacy li { font-size: 15px; }
+  .privacy ul { padding-left: 1.4em; margin: 8px 0; }
+  .privacy li { margin: 6px 0; }
+  .privacy a { text-decoration: underline; }
+  .privacy .enacted { margin-top: 32px; color: var(--ink-soft); }
+</style>
