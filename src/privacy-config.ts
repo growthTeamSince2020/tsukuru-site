@@ -5,7 +5,7 @@ export const PRIVACY = {
   // サイトの運営者の名前（グループ名、または代表者のお名前）
   operatorName: 'Product Growth Team',
   // お問い合わせ・各種ご請求を受け付けるメールアドレス
-  contactEmail: 'growth_info_seishikiniha_madatottenai@gmail.com',
+  contactEmail: 'product.growth.team.support@gmail.com',
   // お問い合わせメールを保管する期間。実際にその期間で削除できる内容にしてください
   retention: 'お問い合わせへの対応が終わってから1年を目安に、メールを削除します。',
   // このページを定めた日（内容を変えたら更新します）
