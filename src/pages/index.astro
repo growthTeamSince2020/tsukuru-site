@@ -24,17 +24,6 @@ const news = (await getNews()).slice(0, 3);
     <div class="sticker s4" aria-hidden="true">🚀</div>
   </section>
 
-  <section class="block news">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="tag display">最近のできごと</span>
-        <h2 class="display">インフォメーション</h2>
-      </div>
-      <div class="post-list">{news.map((item) => <NewsRow item={item} />)}</div>
-      <div class="more"><a class="btn btn-ghost display" href="/news/">ぜんぶ見る</a></div>
-    </div>
-  </section>
-  
   <section class="block apps">
     <div class="wrap">
       <div class="section-head">
@@ -47,4 +36,14 @@ const news = (await getNews()).slice(0, 3);
     </div>
   </section>
 
+  <section class="block news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag display">最近のできごと</span>
+        <h2 class="display">インフォメーション</h2>
+      </div>
+      <div class="post-list">{news.map((item) => <NewsRow item={item} />)}</div>
+      <div class="more"><a class="btn btn-ghost display" href="/news/">ぜんぶ見る</a></div>
+    </div>
+  </section>
 </Base>

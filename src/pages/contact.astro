@@ -17,13 +17,6 @@ import Base from '../layouts/Base.astro';
         <div class="field"><label for="message">内容</label><textarea id="message" name="message" required maxlength="3000"></textarea></div>
         <!-- スパム対策：人間には見えない欄。ここに入力があれば送信を無視します -->
         <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-        <div class="consent">
-          <p>
-            お預かりする個人情報は、お問い合わせへの対応のためだけに使います。メール送信などのため、米国の事業者のサービスで処理されます。くわしくは
-            <a href="/privacy/" target="_blank" rel="noopener">個人情報の取扱いについて</a>をご確認ください。
-          </p>
-          <label><input type="checkbox" name="agree" required /> 上の内容（外国にある事業者への提供を含む）に同意します</label>
-        </div>
         <button class="btn btn-primary display" type="submit">送信する</button>
         <p id="form-msg" class="form-msg" role="status"></p>
       </form>
@@ -47,11 +40,3 @@ import Base from '../layouts/Base.astro';
     }
   });
 </script>
-
-<style>
-  .consent { margin: 4px 0 18px; font-size: 13px; }
-  .consent p { margin: 0 0 10px; color: var(--ink-soft); }
-  .consent a { text-decoration: underline; }
-  .consent label { display: flex; gap: 8px; align-items: flex-start; font-weight: 700; }
-  .consent input { margin-top: 5px; }
-</style>
