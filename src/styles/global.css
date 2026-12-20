@@ -22,6 +22,7 @@ html {
 }
 
 body {
+  white-space: pre-line;
   margin: 0;
   background: var(--paper);
   color: var(--ink);

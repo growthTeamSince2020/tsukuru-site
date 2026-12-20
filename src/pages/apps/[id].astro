@@ -24,6 +24,7 @@ const free = isFree(app.price);
           <dt>用途</dt><dd>{app.usage}</dd>
         </dl>
         {app.url && <a class="btn btn-ghost display" href={app.url} rel="noopener" target="_blank">アプリを開く</a>}
+        {app.downloadUrl && <a class="btn btn-ghost display" href={app.downloadUrl} rel="noopener" target="_blank">ダウンロードする</a>}
       </article>
 
       <div class="more"><a class="btn btn-ghost display" href="/apps/">一覧にもどる</a></div>
